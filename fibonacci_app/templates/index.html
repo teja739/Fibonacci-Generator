@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibonacci Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Fibonacci Sequence Generator</h1>
+            <p>Explore the elegant mathematical sequence that appears throughout nature, art, and architecture. Generate
+                as many numbers as you want!</p>
+        </header>
+
+        <!-- Form to generate the full Fibonacci sequence -->
+        <form method="POST" action="/">
+            <label for="num">Enter the number of Fibonacci numbers to generate:</label>
+            <input type="number" id="num" name="num" min="1" required>
+            <button type="submit">Generate</button>
+        </form>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if fib_numbers %}
+        <h2>Generated Fibonacci Sequence:</h2>
+        <ul>
+            {% for num in fib_numbers %}
+            <li>{{ num }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</body>
+
+</html>
